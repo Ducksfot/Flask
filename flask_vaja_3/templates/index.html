@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kalkulator za ure</title>
+</head>
+<body>
+    
+    <form action="/calc" method="post">
+        Število ur:
+        <input type="float" name="vnos1">
+        Vsota na 1 uro:
+        <input type="float" name="vnos2">
+        <br>
+        <button type="submit">Izračunaj ure</button>
+    </form>
+
+    {{vnos1}} * {{vnos2}} = {{rez}}
+    
+
+</body>
+</html>
