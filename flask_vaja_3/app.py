@@ -7,13 +7,20 @@ app = Flask(__name__)
 def index():
     return render_template("index.html")
 
-@app.route("/calc", methods = ["POST"])
+@app.route("/calc", methods = ["GET", "POST"])
 def calc():
-    print(request.form)
-    v1= float(request.form["vnos1"])
-    v2= float(request.form["vnos2"])
-    rezultat = v1 * v2
+    if request.method == "GET":
 
-    return render_template("index.html",vnos1 = v1,vnos2 = v2, rez = rezultat) 
+        return render_template("index.html")
+
+    elif request.method == "POST":
+        seznam = []
+        v1= float(request.form["vnos1"])
+        v2= float(request.form["vnos2"])
+        rezultat = v1 * v2
+        rez_sez = seznam.append(rezultat)
+    
+
+    return render_template("index.html",vnos1 = v1,vnos2 = v2, rez = rezultat, sez = seznam) 
 
 app.run(debug=True)
